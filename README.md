@@ -1,40 +1,111 @@
 # 🚌 BerangkatKu
 
-BerangkatKu adalah aplikasi web perencanaan waktu keberangkatan mahasiswa. Aplikasi menghitung mundur dari jadwal kuliah untuk memperkirakan waktu berangkat berdasarkan jarak, moda transportasi, waktu tunggu, parkir/antre, dan buffer.
+**BerangkatKu** adalah aplikasi web perencanaan waktu keberangkatan mahasiswa. Aplikasi membantu mahasiswa memperkirakan waktu ideal untuk berangkat menuju kampus berdasarkan jam kuliah, jarak, moda transportasi, waktu tunggu, parkir/antre, dan buffer waktu.
 
-## Fitur
-- Menghitung waktu berangkat ideal dari jam kuliah.
-- Membandingkan Motor, Mobil, Bus, KRL, dan Jalan Kaki.
-- Memberikan rekomendasi moda dengan total durasi paling kecil.
-- Menentukan status Aman, Waspada, atau Berisiko berdasarkan buffer.
-- Menyediakan REST API dan Swagger UI.
-- Menjalankan frontend dan backend melalui Docker.
+## ✨ Fitur Utama
 
-## Teknologi
-Python 3.10, FastAPI, Pydantic, Uvicorn, HTML, CSS, JavaScript, Bootstrap 5, Docker, Git, dan GitHub.
+- Menghitung waktu keberangkatan berdasarkan jadwal kuliah.
+- Membandingkan lima moda transportasi: Motor, Mobil, Bus, KRL, dan Jalan Kaki.
+- Memberikan rekomendasi moda dengan total durasi perjalanan paling kecil.
+- Menentukan status keberangkatan: Aman, Waspada, atau Berisiko.
+- Menyediakan REST API menggunakan FastAPI.
+- Menyediakan dokumentasi API melalui Swagger UI.
+- Memiliki antarmuka web responsif.
+- Mendukung deployment menggunakan Docker.
 
-## Menjalankan secara lokal
+## 🛠️ Teknologi
+
+- Python 3.10
+- FastAPI
+- Pydantic
+- Uvicorn
+- HTML5, CSS3, JavaScript
+- Bootstrap 5
+- Docker
+- Git dan GitHub
+
+## 📁 Struktur Proyek
+
+```text
+BerangkatKu/
+├── app/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── moda.py
+│   ├── kalkulator.py
+│   └── main.py
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── tests/
+│   ├── test_kalkulator.py
+│   └── test_models.py
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## 🧠 Konsep Pemrograman dan OOP
+
+Aplikasi menerapkan konsep Object-Oriented Programming (OOP):
+
+1. **Encapsulation:** kelas `RencanaBerangkat` menggunakan atribut privat dan property untuk mengatur akses data.
+2. **Inheritance:** kelas Motor, Mobil, Bus, KRL, dan JalanKaki mewarisi kelas dasar `ModaTransportasi`.
+3. **Polymorphism:** setiap moda transportasi memiliki implementasi perhitungan waktu tempuh masing-masing.
+
+Konsep pemrograman dasar yang digunakan meliputi variabel, tipe data, operator, percabangan, perulangan, fungsi, list, dan dictionary.
+
+## 🚀 Menjalankan Secara Lokal
+
+### 1. Clone repository
+
+```bash
+git clone https://github.com/audrisyauqi/BerangkatKu.git
+cd BerangkatKu
+```
+
+### 2. Membuat virtual environment
+
 ```bash
 python -m venv venv
 ```
+
 Aktifkan pada Windows PowerShell:
+
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
-Instal dependensi:
+
+### 3. Instal dependensi
+
 ```bash
 pip install -r requirements.txt
 ```
-Jalankan server:
-```bash
-python -m uvicorn app.main:app --reload
-```
-Buka:
-- Dashboard: http://127.0.0.1:8000
-- Swagger UI: http://127.0.0.1:8000/docs
 
-## Contoh perhitungan demo yang dikunci
-Input: kuliah 08:00, jarak 12 km, parkir/antre 10 menit, hari ujian, kondisi jalan normal. Buffer 15 menit.
+### 4. Jalankan aplikasi
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### 5. Akses aplikasi
+
+- Dashboard: http://127.0.0.1:8000/frontend/
+- Swagger UI: http://127.0.0.1:8000/docs
+- Health check: http://127.0.0.1:8000/
+
+## 📊 Contoh Perhitungan
+
+Skenario pengujian:
+- Jam kuliah: 08:00
+- Jarak: 12 km
+- Parkir/antre: 10 menit
+- Jenis hari: Ujian
+- Kondisi jalan: Normal
+- Buffer: 15 menit
 
 | Moda | Tempuh | Tunggu | Parkir | Buffer | Total | Berangkat |
 |---|---:|---:|---:|---:|---:|---|
@@ -44,28 +115,41 @@ Input: kuliah 08:00, jarak 12 km, parkir/antre 10 menit, hari ujian, kondisi jal
 | KRL | 40 | 15 | 10 | 15 | 80 | 06:40 |
 | Jalan Kaki | - | - | - | - | Tidak tersedia | Jarak > 3 km |
 
-Motor menjadi rekomendasi karena total durasinya paling kecil, yaitu 60 menit. Angka tempuh Motor, Mobil, Bus, dan KRL untuk jarak tepat 12 km adalah angka demonstrasi. Untuk jarak lain digunakan estimasi berdasarkan kecepatan rata-rata tiap moda. Jalan kaki hanya tersedia hingga 3 km.
+**Rekomendasi:** Motor, dengan total durasi 60 menit dan waktu keberangkatan pukul 07:00.
 
-## Aturan perhitungan
-Total durasi = waktu tempuh + waktu tunggu + parkir/antre + buffer.
+Catatan: angka waktu tempuh pada jarak tepat 12 km merupakan angka demonstrasi yang dikunci. Untuk jarak lain, sistem menggunakan estimasi berdasarkan kecepatan rata-rata masing-masing moda. Jalan kaki hanya tersedia untuk jarak maksimal 3 km.
+
+## ⏱️ Aturan Perhitungan
+
+Total durasi perjalanan:
+
+`Waktu tempuh + Waktu tunggu + Parkir/antre + Buffer`
+
+Ketentuan buffer:
+
 - Hari normal: 10 menit.
-- Ujian/presentasi: 15 menit.
+- Hari ujian/presentasi: 15 menit.
 - Hujan atau macet: tambahan 10 menit.
-- Aman: buffer >= 15 menit.
+
+Kategori status:
+
+- Aman: buffer ≥ 15 menit.
 - Waspada: buffer 5–14 menit.
 - Berisiko: buffer < 5 menit.
 
-Catatan: status mengikuti nilai buffer yang dimasukkan ke perhitungan. Pada satu rencana, nilai buffer sama untuk semua moda.
+Status mengikuti nilai buffer yang digunakan dalam perhitungan. Karena buffer berlaku untuk satu rencana, nilainya sama untuk semua moda yang tersedia.
 
-## Endpoint API
+## 🔌 REST API
+
 | Method | Endpoint | Fungsi |
 |---|---|---|
-| GET | `/` | Status aplikasi |
-| GET | `/api/berangkat/moda` | Daftar moda |
-| POST | `/api/berangkat/rencana` | Membuat dan menghitung rencana |
-| GET | `/api/berangkat/rencana/{id}` | Mengambil detail rencana |
+| GET | `/` | Health check aplikasi |
+| GET | `/api/berangkat/moda` | Mendapatkan daftar moda transportasi |
+| POST | `/api/berangkat/rencana` | Membuat dan menghitung rencana keberangkatan |
+| GET | `/api/berangkat/rencana/{id}` | Mengambil detail rencana berdasarkan ID |
 
-Contoh request:
+Contoh request `POST /api/berangkat/rencana`:
+
 ```json
 {
   "jam_kuliah": "08:00",
@@ -76,37 +160,80 @@ Contoh request:
 }
 ```
 
-## Docker
-Build image:
+Dokumentasi interaktif API tersedia melalui:
+
+http://127.0.0.1:8000/docs
+
+## 🐳 Menjalankan dengan Docker
+
+### 1. Build Docker Image
+
 ```bash
 docker build -t berangkatku .
 ```
-Jalankan container:
-```bash
-docker run -d --name berangkatku-container -p 8000:8000 berangkatku
-```
-Akses:
-- Dashboard: http://localhost:8000
-- Swagger UI: http://localhost:8000/docs
 
-Periksa container:
+### 2. Jalankan Container
+
+```bash
+docker run -d --name berangkatku-app -p 8000:8000 berangkatku
+```
+
+### 3. Akses aplikasi
+
+- Dashboard: http://localhost:8000/frontend/
+- Swagger UI: http://localhost:8000/docs
+- Health check: http://localhost:8000/
+
+### 4. Periksa Container
+
 ```bash
 docker ps
 ```
-Lihat log:
+
+### 5. Lihat log aplikasi
+
 ```bash
-docker logs --tail 30 berangkatku-container
-```
-Hentikan dan hapus:
-```bash
-docker stop berangkatku-container
-docker rm berangkatku-container
+docker logs --tail 30 berangkatku-app
 ```
 
-## Unit Testing
+### 6. Menghentikan Container
+
+```bash
+docker stop berangkatku-app
+```
+
+### 7. Menghapus Container
+
+```bash
+docker rm berangkatku-app
+```
+
+## 🧪 Unit Testing
+
+BerangkatKu menggunakan modul `unittest` untuk menguji fungsi perhitungan dan validasi data.
+
+Jalankan pengujian:
+
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Catatan
-BerangkatKu merupakan alat bantu estimasi waktu, bukan informasi lalu lintas real-time. Kondisi jalan dipilih manual oleh pengguna. Data rencana disimpan di memori aplikasi dan akan hilang ketika server dimulai ulang.
+Hasil pengujian yang telah diperoleh:
+
+**9 dari 9 unit test berhasil.**
+
+## ⚠️ Batasan Sistem
+
+- Aplikasi tidak menggunakan data lalu lintas real-time.
+- Kondisi jalan dipilih secara manual oleh pengguna.
+- Waktu perjalanan merupakan estimasi, bukan waktu aktual.
+- Data rencana disimpan di memori aplikasi dan akan hilang ketika server dimulai ulang.
+- Jalan kaki hanya tersedia untuk jarak maksimal 3 km.
+
+## 👨‍💻 Repository
+
+GitHub: https://github.com/audrisyauqi/BerangkatKu
+
+---
+
+**BerangkatKu — Rencanakan keberangkatanmu, datang tepat waktu!**
