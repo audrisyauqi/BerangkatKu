@@ -1,7 +1,9 @@
 # Identitas Mahasiswa
 
 Nama : Audri Syauqi Wise
+
 NPM  : 2371020035
+
 Kelas: 7B
 
 ## 👨‍💻 Repository
